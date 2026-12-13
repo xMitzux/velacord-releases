@@ -56,4 +56,4 @@ This removes the Velacord shortcuts and autostart entry and deletes the Velacord
 
 ## Source code
 
-The source code is not public at the moment. This repository only contains the release files.
+The source code is at [xMitzux/velacord](https://github.com/xMitzux/velacord), under the EUPL-1.2. This repository only holds the release files built from it.
