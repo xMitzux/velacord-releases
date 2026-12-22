@@ -14,6 +14,8 @@ This repository only holds the files Velacord installs and updates from. To inst
 | `phoenix-windows-x86_64.dll` | Velacord itself for Windows. The launcher loads it into Discord when Discord starts. |
 | `libphoenix-macos-arm64.dylib` | Velacord for Macs with Apple silicon. |
 | `libphoenix-macos-x86_64.dylib` | Velacord for Intel Macs. |
+| `libphoenix-linux-x86_64.so` | Velacord for Linux on x86-64 PCs. Experimental. |
+| `SHA256SUMS.txt` | The SHA-256 hash of every file above. |
 
 ## Installing
 
@@ -25,34 +27,41 @@ This repository only holds the files Velacord installs and updates from. To inst
 curl -fsSL https://assets.velacord.dev/plugins/velacord-macos.sh | sh
 ```
 
-Read the script first if you like. It is plain text at that address.
+**Linux (experimental):**
+
+```sh
+curl -fsSL https://assets.velacord.dev/plugins/velacord-linux.sh | sh
+```
+
+Read the scripts first if you like. They are plain text at these addresses.
 
 ## What Velacord changes, and what it doesn't
 
 - Discord's own files are not changed. Velacord is loaded into Discord when it starts, and Discord runs without it as soon as you start it without the launcher.
-- On Windows, everything lives in `%LOCALAPPDATA%\Velacord`: the launcher (`velacord.exe`), Velacord itself (`phoenix.dll`) and two small text files that remember the installed version and which Discord install you use.
+- On Windows, Velacord takes over two entries that belong to Discord. If Discord starts with Windows, it starts with Velacord, and `discord://` links open with Velacord. If you turned on "Start Velacord on login", Discord's own startup entry is removed, so it doesn't start twice. If you have the older Discord Phoenix app, its shortcuts open Velacord too.
+- On Windows, the program is in `%LOCALAPPDATA%\Velacord`: the launcher (`velacord.exe`), Velacord itself (`phoenix.dll`, and the version before it) and two small text files that remember the installed version and which Discord install you use.
+- Your plugins and settings are in `%LOCALAPPDATA%\VelacordData`. They stay on your computer.
 - Plugins run in a sandbox (WebAssembly) and only get the permissions they ask for. The permissions are listed on each plugin's page and in Velacord's settings.
-- Plugins are off unless they are on by default or you turn them on.
+- Velacord comes without plugins. Each plugin's page says if it turns on when you install it or stays off until you turn it on.
 
 ## Updates and network access
 
 - When Discord starts, Velacord checks `https://assets.velacord.dev/version.json` for a newer version.
-- Each file is checked against the CRC listed there before it is used.
+- Inside Discord, Velacord checks the signature of that list and the SHA-256 hash of every file before it installs anything. The Windows launcher and the start scripts for macOS and Linux compare a checksum, they don't check the signature yet.
 - Updates for Velacord and the launcher are downloaded from this repository's releases. Plugin updates come from `assets.velacord.dev`.
 - Velacord does not send your messages, your account token or your files to us.
 
 ## Antivirus warnings
 
-The launcher and the DLL are not code-signed yet, so Windows SmartScreen or an antivirus may warn about them. If you are unsure, compare the file you downloaded with the one attached to the latest release here.
+The launcher and the DLL are not code-signed yet, so Windows SmartScreen or an antivirus may warn about them. If you are unsure, compare the SHA-256 hash of your file with `SHA256SUMS.txt` in the latest release.
 
 ## Uninstalling
 
-**Windows:**
+Open Discord's settings, go to **Velacord** and press **Uninstall** at the bottom. You are asked first, and you choose if your Velacord settings are deleted too. Fonts you added with Font Changer are then removed from Windows as well.
 
-1. Quit Discord.
-2. Run `%LOCALAPPDATA%\Velacord\velacord.exe --uninstall`.
+If Discord doesn't open anymore, quit it and run `%LOCALAPPDATA%\Velacord\velacord.exe --uninstall` on Windows. On macOS and Linux, run the install command from above with `| sh -s -- --uninstall` at the end instead of `| sh`. This keeps your Velacord settings.
 
-This removes the Velacord shortcuts and autostart entry and deletes the Velacord folder. Discord itself stays as it is.
+On Windows this removes the Velacord shortcuts and its autostart entry, gives Discord's entries back and deletes the Velacord folder. Discord itself and your login stay.
 
 ## Source code
 
