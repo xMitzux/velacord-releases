@@ -38,6 +38,7 @@ Read the scripts first if you like. They are plain text at these addresses.
 ## What Velacord changes, and what it doesn't
 
 - Discord's own files are not changed. Velacord is loaded into Discord when it starts, and Discord runs without it as soon as you start it without the launcher.
+- If your Discord is too old for Velacord, you get a "Download" button. Press it and Velacord gets the newer version from Discord's own servers and puts it into Discord's folder at the next restart. It doesn't change anything in it.
 - On Windows, Velacord takes over two entries that belong to Discord. If Discord starts with Windows, it starts with Velacord, and `discord://` links open with Velacord. If you turned on "Start Velacord on login", Discord's own startup entry is removed, so it doesn't start twice. If you have the older Discord Phoenix app, its shortcuts open Velacord too.
 - On Windows, the program is in `%LOCALAPPDATA%\Velacord`: the launcher (`velacord.exe`), Velacord itself (`phoenix.dll`, and the version before it) and two small text files that remember the installed version and which Discord install you use.
 - Your plugins and settings are in `%LOCALAPPDATA%\VelacordData`. They stay on your computer.
@@ -47,7 +48,7 @@ Read the scripts first if you like. They are plain text at these addresses.
 ## Updates and network access
 
 - When Discord starts, Velacord checks `https://assets.velacord.dev/version.json` for a newer version.
-- Inside Discord, Velacord checks the signature of that list and the SHA-256 hash of every file before it installs anything. The Windows launcher and the start scripts for macOS and Linux compare a checksum, they don't check the signature yet.
+- Inside Discord, Velacord checks the signature of that list and the SHA-256 hash of every file before it installs anything. The Windows launcher makes the same check. The start scripts for macOS and Linux compare a checksum, they don't check the signature yet.
 - Updates for Velacord and the launcher are downloaded from this repository's releases. Plugin updates come from `assets.velacord.dev`.
 - Velacord does not send your messages, your account token or your files to us.
 
