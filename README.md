@@ -19,7 +19,7 @@ This repository only holds the files Velacord installs and updates from. To inst
 
 ## Installing
 
-**Windows:** download the launcher from [velacord.dev](https://velacord.dev) and run it. It installs into `%LOCALAPPDATA%\Velacord` and adds a "Velacord" shortcut to your desktop and Start menu.
+**Windows:** download the launcher from [velacord.dev](https://velacord.dev), open it and press Install. It installs into `%LOCALAPPDATA%\Velacord` and adds a "Velacord" shortcut to your desktop and Start menu. Start Discord with that shortcut.
 
 **macOS:** run this in Terminal:
 
