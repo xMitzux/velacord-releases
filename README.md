@@ -16,6 +16,8 @@ This repository only holds the files Velacord installs and updates from. To inst
 | `libphoenix-macos-x86_64.dylib` | Velacord for Intel Macs. |
 | `libphoenix-linux-x86_64.so` | Velacord for Linux on x86-64 PCs. Experimental. |
 | `SHA256SUMS.txt` | The SHA-256 hash of every file above. |
+| `LICENSE.txt` | The license, EUPL-1.2. |
+| `NOTICE.txt` | The copyright notice. |
 
 ## Installing
 
