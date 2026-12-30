@@ -18,6 +18,7 @@ This repository only holds the files Velacord installs and updates from. To inst
 | `SHA256SUMS.txt` | The SHA-256 hash of every file above. |
 | `LICENSE.txt` | The license, EUPL-1.2. |
 | `NOTICE.txt` | The copyright notice. |
+| `THIRD-PARTY-LICENSES.txt` | The open source libraries in Velacord with their licenses. |
 
 ## Installing
 
@@ -41,7 +42,7 @@ Read the scripts first if you like. They are plain text at these addresses.
 
 - Discord's own files are not changed. Velacord is loaded into Discord when it starts, and Discord runs without it as soon as you start it without the launcher.
 - If your Discord is too old for Velacord, you get a "Download" button. Press it and Velacord gets the newer version from Discord's own servers and puts it into Discord's folder at the next restart. It doesn't change anything in it.
-- On Windows, Velacord takes over two entries that belong to Discord. If Discord starts with Windows, it starts with Velacord, and `discord://` links open with Velacord. If you turned on "Start Velacord on login", Discord's own startup entry is removed, so it doesn't start twice. If you have the older Discord Phoenix app, its shortcuts open Velacord too.
+- On Windows, Velacord takes over two entries that belong to Discord. If Discord starts with Windows, it starts with Velacord, and `discord://` links open with Velacord. If you turned on "Open with your computer", Discord's own startup entry is removed, so it doesn't start twice. If you have the older Discord Phoenix app, its shortcuts open Velacord too.
 - On Windows, the program is in `%LOCALAPPDATA%\Velacord`: the launcher (`velacord.exe`), Velacord itself (`phoenix.dll`, and the version before it) and two small text files that remember the installed version and which Discord install you use.
 - Your plugins and settings are in `%LOCALAPPDATA%\VelacordData`. They stay on your computer.
 - Plugins run in a sandbox (WebAssembly) and only get the permissions they ask for. The permissions are listed on each plugin's page and in Velacord's settings.
@@ -60,7 +61,9 @@ The launcher and the DLL are not code-signed yet, so Windows SmartScreen or an a
 
 ## Uninstalling
 
-Open Discord's settings, go to **Velacord** and press **Uninstall** at the bottom. You are asked first, and you choose if your Velacord settings are deleted too. Fonts you added with Font Changer are then removed from Windows as well.
+To remove a single plugin, open Discord's settings, go to **Plugins**, press the gear or the "i" on the plugin and then **Uninstall**. Your settings for it stay on your computer.
+
+To remove Velacord, open Discord's settings, go to **Velacord** and press **Uninstall** at the bottom. You are asked first, and you choose if your Velacord settings are deleted too. Fonts you added with Font Changer are then removed from Windows as well.
 
 If Discord doesn't open anymore, quit it and run `%LOCALAPPDATA%\Velacord\velacord.exe --uninstall` on Windows. On macOS and Linux, run the install command from above with `| sh -s -- --uninstall` at the end instead of `| sh`. This keeps your Velacord settings.
 
